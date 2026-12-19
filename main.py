@@ -15,5 +15,14 @@ with open("data/iris.data", "r") as f:
 X = np.array(X, dtype=float)
 y = np.array(y, dtype=int)
 
-print(X.shape)
-print(y.shape)
+np.random.seed(42)
+
+# shuffle 
+indices = np.random.permutation(len(X))
+X = X[indices]
+y = y[indices]
+
+# split 
+split_index = int(0.8 * len(X))
+X_train, X_test = X[:split_index], X[split_index:]
+y_train, y_test = y[:split_index], y[split_index:]
