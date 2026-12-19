@@ -1,0 +1,19 @@
+import numpy as np
+import csv
+
+X, y = [], []
+labels = {"Iris-setosa": 0, "Iris-versicolor": 1, "Iris-virginica": 2}
+
+with open("data/iris.data", "r") as f:
+    reader = csv.reader(f)
+    for row in reader:
+        if not row:
+            continue
+        X.append(list(map(float, row[:-1])))
+        y.append(labels[row[-1]])
+
+X = np.array(X, dtype=float)
+y = np.array(y, dtype=int)
+
+print(X.shape)
+print(y.shape)
