@@ -53,13 +53,24 @@ class GaussianNaiveBayes:
         return self
 
     def log_gaussian_pdf(self, X, mean, var):
-        pass
+        g = 1 / np.sqrt(2*np.pi*var) * np.exp(-((X - mean)**2) / (2*var))
+        return np.log(g)
 
     def predict(self, X):
-        pass
+        log_probs = np.zeros((X.shape[0], len(self.classes)))
+        for idx, c in enumerate(self.classes):
+            mean = self.means[idx]
+            var = self.variances[idx]
+            log_prior = np.log(self.priors[idx])
+            log_likelihood = np.sum(self.log_gaussian_pdf(X, mean, var), axis=1)
+            log_probs[:, idx] = log_prior + log_likelihood
+
+        return np.argmax(log_probs, axis=1)
 
 model = GaussianNaiveBayes()
 model.fit(X_train, y_train)
 print(model.priors)
 print(model.means)
 print(model.variances)
+preds = model.predict(X_test)
+print(np.mean(preds == y_test))

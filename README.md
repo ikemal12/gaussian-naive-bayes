@@ -1,0 +1,1 @@
+This is an implementation of the Gaussian Naive Bayes algorithm, applied to the [Iris dataset](https://archive.ics.uci.edu/dataset/53/iris)
