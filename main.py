@@ -26,3 +26,40 @@ y = y[indices]
 split_index = int(0.8 * len(X))
 X_train, X_test = X[:split_index], X[split_index:]
 y_train, y_test = y[:split_index], y[split_index:]
+
+class GaussianNaiveBayes:
+    def __init__(self, var_smoothing=1e-9):
+        self.var_smoothing = var_smoothing
+        self.classes = None
+        self.priors = None
+        self.means = None
+        self.variances = None
+
+    def fit(self, X, y):
+        n_samples, n_features = X.shape
+        self.classes = np.unique(y)
+        n_classes = len(self.classes)
+
+        self.priors = np.zeros(n_classes)
+        self.means = np.zeros((n_classes, n_features))
+        self.variances = np.zeros((n_classes, n_features))
+
+        for idx, c in enumerate(self.classes):
+            X_c = X[y == c]
+            self.priors[idx] = X_c.shape[0] / n_samples
+            self.means[idx, :] = np.mean(X_c, axis=0)
+            self.variances[idx, :] = np.var(X_c, axis=0) + self.var_smoothing
+
+        return self
+
+    def log_gaussian_pdf(self, X, mean, var):
+        pass
+
+    def predict(self, X):
+        pass
+
+model = GaussianNaiveBayes()
+model.fit(X_train, y_train)
+print(model.priors)
+print(model.means)
+print(model.variances)
